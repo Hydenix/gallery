@@ -1,4 +1,4 @@
-name: Update HyDE themes
+name: Update HyDE and SDDM themes
 
 on:
   workflow_dispatch:
@@ -17,6 +17,13 @@ jobs:
       - uses: cachix/install-nix-action@v31
         with:
           nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Update SDDM theme revisions and hashes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/update-sddm-themes.sh
+          ./scripts/update-sddm-themes.sh
 
       - name: Update theme revisions and hashes
         env:
@@ -40,7 +47,9 @@ jobs:
           labels: |
             automated
             themes
-          add-paths: "themes/*.nix"
+          add-paths: |
+            themes/*.nix
+            sddm/*.nix
 
       - name: Enable auto-merge
         if: steps.create_pr.outputs.pull-request-number
