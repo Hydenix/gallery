@@ -1,7 +1,7 @@
-# hydenix-themes
+# gallery
 
 The community HyDE themes ([HyDE-Project/hyde-gallery](https://github.com/HyDE-Project/hyde-gallery)),
-and the SDDM themes, packaged for [hydenix](https://github.com/ClementBobin/hydenix). Split out of
+and the SDDM themes, packaged for [hydenix](https://github.com/Hydenix/shell). Split out of
 `hydenix/sources/themes` so the daily theme-update PRs no longer touch hydenix.
 
 Layout (flake-parts + import-tree + tack, like the other repos):
@@ -23,7 +23,7 @@ nix build .#sddm-themes.Agency
 nix eval --apply builtins.attrNames .#themes   # list them
 ```
 
-As an overlay: `overlays.default` adds `pkgs.hydenix-themes` and `pkgs.hydenix-sddm-theme` (attrsets
+As an overlay: `overlays.default` adds `pkgs.gallery` and `pkgs.hydenix-sddm-theme` (attrsets
 name -> package). hydenix imports `themes/` and `sddm/` directly with its own nixpkgs.
 
 ## Add or update a theme

@@ -11,11 +11,11 @@ let
 in
 {
   # For consumers that build the themes with their own nixpkgs:
-  #   nixpkgs.overlays = [ inputs.hydenix-themes.overlays.default ];
-  # then `pkgs.hydenix-themes."Bad Blood"`.
+  #   nixpkgs.overlays = [ inputs.gallery-themes.overlays.default ];
+  # then `pkgs.gallery-themes."Bad Blood"`.
   flake.overlays.default = final: _prev: {
-    hydenix-themes = onlyThemes (themes final);
-    hydenix-sddm-theme = onlyThemes (sddmThemes final);
+    gallery-themes = onlyThemes (themes final);
+    gallery-sddm-theme = onlyThemes (sddmThemes final);
   };
 
   # Theme names contain spaces, so they go in `legacyPackages`, not `packages`:
